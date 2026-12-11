@@ -75,13 +75,13 @@ metadata:
 Для очистки неймспейсов по TTL достаточно установить Helm chart из корня репозитория [riftonix/kelm](https://github.com/riftonix/kelm):
 
 ```sh
-helm install kelm ./helm
+helm install kelm ./deploy/helm
 ```
 
 Хуки по умолчанию выключены. Если на окружении уже есть аннотации хуков, но механизм выключен, Kelm не удалит это окружение по TTL. Чтобы запустить пример с Zarf, сначала создайте отдельный ServiceAccount `zarf-cleanup` в неймспейсе `kelm` и выдайте ему права, нужные командам очистки. Затем при новой установке включите хуки:
 
 ```sh
-helm install kelm ./helm \
+helm install kelm ./deploy/helm \
   --namespace kelm \
   --set hooks.enabled=true \
   --set hooks.serviceAccountName=zarf-cleanup
